@@ -47,14 +47,14 @@
       transition: opacity .15s, transform .15s;
     }
     #pop.show { opacity: 1; transform: none; }
+    #pop { flex-wrap: wrap; justify-content: center; max-width: min(560px, calc(100vw - 16px)); }
     #pop img {
-      width: 150px;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
+      height: 140px;
+      width: auto;
       border-radius: 4px;
       box-shadow: 0 6px 24px rgba(0,0,0,.25);
     }
-    @media (max-width: 520px) { #pop img { width: 30vw; } }
+    @media (max-width: 520px) { #pop img { height: 24vw; } }
     @media (prefers-reduced-motion: reduce) { #pop { transition: none; } }
   </style>
 </head>
@@ -64,7 +64,7 @@
   <ul>
     <li>i'm originally from the suburbs just outside of seattle, washington!</li>
     <li>i previously worked at <a href="https://www.anthropic.com">anthropic</a> for just over two years, where i helped train and serve claude.</li>
-    <li>outside of work i love <span class="peek" tabindex="0" data-photos="photos/league.jpg">league</span>, <span class="peek" tabindex="0" data-photos="photos/travel-1.jpg photos/travel-2.jpg photos/travel-3.jpg">traveling</span>, <span class="peek" tabindex="0" data-photos="photos/running.jpg">running</span>, and nature.</li>
+    <li>outside of work i love <span class="peek" tabindex="0" data-photos="photos/league.jpg">league</span>, <span class="peek" tabindex="0" data-photos="photos/travel-4.jpg photos/travel-5.jpg photos/travel-6.jpg photos/travel-1.jpg">traveling</span>, <span class="peek" tabindex="0" data-photos="photos/running.jpg">running</span>, and <span class="peek" tabindex="0" data-photos="photos/nature-1.jpg photos/nature-2.jpg photos/nature-6.jpg photos/nature-5.jpg photos/nature-3.jpg photos/nature-4.jpg">nature</span>.</li>
     <li>pls <a href="mailto:n.43.mehta@gmail.com">email me</a> if you think i'm interesting!</li>
   </ul>
 
