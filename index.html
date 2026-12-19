@@ -39,22 +39,26 @@
     #pop {
       position: fixed;
       z-index: 10;
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 1), var(--tile));
       gap: 6px;
+      --tile: 130px;
       pointer-events: none;
       opacity: 0;
       transform: translateY(4px);
       transition: opacity .15s, transform .15s;
     }
     #pop.show { opacity: 1; transform: none; }
-    #pop { flex-wrap: wrap; justify-content: center; max-width: min(560px, calc(100vw - 16px)); }
     #pop img {
-      height: 140px;
-      width: auto;
+      width: var(--tile);
+      height: var(--tile);
+      object-fit: cover;
       border-radius: 4px;
       box-shadow: 0 6px 24px rgba(0,0,0,.25);
     }
-    @media (max-width: 520px) { #pop img { height: 24vw; } }
+    #pop.one { --tile: 170px; }
+    #pop.one img { height: calc(var(--tile) * 4 / 3); }
+    @media (max-width: 600px) { #pop { --tile: calc((100vw - 40px) / var(--cols, 1)); } #pop.one { --tile: 45vw; } }
     @media (prefers-reduced-motion: reduce) { #pop { transition: none; } }
   </style>
 </head>
@@ -82,7 +86,10 @@
       function show(el) {
         current = el;
         peeks.forEach(p => p.classList.toggle('on', p === el));
-        pop.innerHTML = el.dataset.photos.split(' ').map(src => `<img src="${src}" alt="">`).join('');
+        const srcs = el.dataset.photos.split(' ');
+        pop.style.setProperty('--cols', srcs.length <= 4 ? srcs.length : 3);
+        pop.classList.toggle('one', srcs.length === 1);
+        pop.innerHTML = srcs.map(src => `<img src="${src}" alt="">`).join('');
         place(el);
         pop.classList.add('show');
       }
@@ -112,7 +119,6 @@
       document.addEventListener('click', hide);
       addEventListener('scroll', () => current && place(current), { passive: true });
       addEventListener('resize', () => current && place(current));
-      pop.addEventListener('load', () => current && place(current), true);
     }
   </script>
 </body>
