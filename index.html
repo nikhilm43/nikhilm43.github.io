@@ -142,7 +142,7 @@
         const srcs = el.dataset.photos.split(' ');
         const caps = (el.dataset.captions || '').split('|');
         pop.innerHTML =
-          `<div class="bar"><span>${esc(el.textContent)}</span><button type="button" aria-label="Close">×</button></div>` +
+          `<div class="bar"><span></span><button type="button" aria-label="Close">×</button></div>` +
           `<div class="strip">` + srcs.map((src, i) =>
             `<figure><img src="${src}" alt=""><figcaption>${esc(caps[i] || '')}</figcaption></figure>`).join('') + `</div>`;
         pop.classList.toggle('single', srcs.length === 1);
