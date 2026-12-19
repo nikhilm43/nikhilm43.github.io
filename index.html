@@ -56,6 +56,7 @@
       border-radius: 4px;
       box-shadow: 0 6px 24px rgba(0,0,0,.25);
     }
+    #pop.many { --tile: 108px; }
     #pop.one { --tile: 170px; }
     #pop.one img { height: calc(var(--tile) * 4 / 3); }
     @media (max-width: 600px) { #pop { --tile: calc((100vw - 40px) / var(--cols, 1)); } #pop.one { --tile: 45vw; } }
@@ -66,9 +67,9 @@
   <h1>Nikhil Mehta</h1>
 
   <ul>
-    <li>i'm originally from the suburbs just outside of seattle, washington!</li>
+    <li>i'm originally from the suburbs just outside of <span class="peek" tabindex="0" data-photos="photos/seattle.jpg">seattle, washington</span>!</li>
     <li>i previously worked at <a href="https://www.anthropic.com">anthropic</a> for just over two years, where i helped train and serve claude.</li>
-    <li>outside of work i love <span class="peek" tabindex="0" data-photos="photos/league.jpg">league</span>, <span class="peek" tabindex="0" data-photos="photos/travel-4.jpg photos/travel-5.jpg photos/travel-6.jpg photos/travel-1.jpg">traveling</span>, <span class="peek" tabindex="0" data-photos="photos/running.jpg">running</span>, and <span class="peek" tabindex="0" data-photos="photos/nature-1.jpg photos/nature-2.jpg photos/nature-6.jpg photos/nature-5.jpg photos/nature-3.jpg photos/nature-4.jpg">nature</span>.</li>
+    <li>outside of work i love <span class="peek" tabindex="0" data-photos="photos/league.jpg">league</span>, <span class="peek" tabindex="0" data-photos="photos/travel-4.jpg photos/travel-5.jpg photos/travel-6.jpg photos/travel-1.jpg">traveling</span>, <span class="peek" tabindex="0" data-photos="photos/running.jpg photos/running-2.jpg">running</span>, and <span class="peek" tabindex="0" data-photos="photos/nature-1.jpg photos/nature-2.jpg photos/nature-6.jpg photos/nature-5.jpg photos/nature-3.jpg photos/nature-4.jpg photos/nature-7.jpg photos/nature-8.jpg photos/nature-9.jpg">nature</span>.</li>
     <li>pls <a href="mailto:n.43.mehta@gmail.com">email me</a> if you think i'm interesting!</li>
   </ul>
 
@@ -87,7 +88,8 @@
         current = el;
         peeks.forEach(p => p.classList.toggle('on', p === el));
         const srcs = el.dataset.photos.split(' ');
-        pop.style.setProperty('--cols', srcs.length <= 4 ? srcs.length : 3);
+        pop.style.setProperty('--cols', srcs.length <= 4 ? srcs.length : srcs.length <= 6 ? 3 : 5);
+        pop.classList.toggle('many', srcs.length > 6);
         pop.classList.toggle('one', srcs.length === 1);
         pop.innerHTML = srcs.map(src => `<img src="${src}" alt="">`).join('');
         place(el);
