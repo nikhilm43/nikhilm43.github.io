@@ -33,7 +33,8 @@
     a:hover { text-decoration-color: var(--link); }
 
     .peek {
-      cursor: default;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
       text-decoration: underline dotted;
       text-decoration-color: color-mix(in srgb, var(--fg) 45%, transparent);
       text-underline-offset: 0.15em;
@@ -51,6 +52,8 @@
       transition: opacity .15s, transform .15s;
     }
     #pop.show { opacity: 1; transform: none; }
+    #pop:not(.sheet) { background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+    #pop:not(.sheet) img { box-shadow: none; }
     #pop figure { margin: 0; width: min-content; }
     #pop img {
       display: block;
@@ -66,6 +69,30 @@
       color: color-mix(in srgb, var(--fg) 75%, transparent);
       text-align: center;
     }
+    #shade { position: fixed; inset: 0; background: rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 9; }
+    #shade.show { opacity: 1; pointer-events: auto; }
+    #pop.sheet {
+      left: 0 !important; right: 0; top: auto !important; bottom: 0;
+      flex-direction: column; gap: 10px;
+      padding: 14px 0 calc(18px + env(safe-area-inset-bottom));
+      background: var(--bg);
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 -8px 30px rgba(0,0,0,.3);
+      pointer-events: auto;
+      transform: translateY(100%);
+      transition: transform .25s ease, opacity .25s;
+    }
+    #pop.sheet.show { transform: none; }
+    #pop .bar { display: none; }
+    #pop.sheet .bar { display: flex; justify-content: space-between; align-items: center; padding: 0 18px; font-size: 15px; }
+    #pop.sheet .bar button { background: none; border: 0; color: inherit; font: inherit; font-size: 26px; line-height: 1; padding: 4px 8px; cursor: pointer; }
+    #pop .strip { display: flex; gap: 8px; }
+    #pop.sheet .strip { overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 18px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    #pop.sheet .strip::-webkit-scrollbar { display: none; }
+    #pop.sheet figure { flex: none; width: auto; max-width: 82vw; scroll-snap-align: center; }
+    #pop.sheet img { height: auto; max-height: 55vh; max-width: 82vw; width: auto; box-shadow: none; }
+    #pop.sheet figcaption { font-size: 15px; text-align: left; margin-top: 8px; }
+    #pop.sheet.single figure { margin: 0 auto; }
     @media (prefers-reduced-motion: reduce) { #pop { transition: none; } }
   </style>
 </head>
@@ -84,32 +111,48 @@
     <li>if you'd like to say hi, email me at <a href="mailto:n.43.mehta@gmail.com">n.43.mehta@gmail.com</a>!</li>
   </ul>
 
+  <div id="shade"></div>
   <div id="pop" aria-hidden="true"></div>
 
   <script>
     {
       const pop = document.getElementById('pop');
+      const shade = document.getElementById('shade');
       const peeks = document.querySelectorAll('.peek');
       let current = null;
+      const touch = () => matchMedia('(hover: none), (max-width: 600px)').matches;
       const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
       peeks.forEach(p => p.dataset.photos.split(' ').forEach(src => { new Image().src = src; }));
 
-      function show(el) {
-        current = el;
-        peeks.forEach(p => p.classList.toggle('on', p === el));
+      function render(el) {
         const srcs = el.dataset.photos.split(' ');
         const caps = (el.dataset.captions || '').split('|');
-        pop.innerHTML = srcs.map((src, i) =>
-          `<figure><img src="${src}" alt=""><figcaption>${esc(caps[i] || '')}</figcaption></figure>`).join('');
-        place(el);
-        pop.classList.add('show');
-        pop.querySelectorAll('img').forEach(img => img.complete || img.addEventListener('load', () => current === el && place(el)));
+        pop.innerHTML =
+          `<div class="bar"><span>${esc(el.textContent)}</span><button type="button" aria-label="Close">×</button></div>` +
+          `<div class="strip">` + srcs.map((src, i) =>
+            `<figure><img src="${src}" alt=""><figcaption>${esc(caps[i] || '')}</figcaption></figure>`).join('') + `</div>`;
+        pop.classList.toggle('single', srcs.length === 1);
+      }
+      function show(el) {
+        if (current === el) return;
+        current = el;
+        peeks.forEach(p => p.classList.toggle('on', p === el));
+        render(el);
+        const sheet = touch();
+        pop.classList.toggle('sheet', sheet);
+        shade.classList.toggle('show', sheet);
+        if (!sheet) {
+          place(el);
+          pop.querySelectorAll('img').forEach(img => img.complete || img.addEventListener('load', () => current === el && place(el)));
+        }
+        requestAnimationFrame(() => pop.classList.add('show'));
       }
       function hide() {
         current = null;
         peeks.forEach(p => p.classList.remove('on'));
         pop.classList.remove('show');
+        shade.classList.remove('show');
       }
       function place(el) {
         pop.style.removeProperty('--h');
@@ -118,7 +161,7 @@
         let h = pop.offsetHeight, w = pop.offsetWidth;
         const maxW = innerWidth - 16, room = Math.max(below, above);
         if ((h > below && h > above) || w > maxW) {
-          const scale = Math.min(room / h, maxW / w, 1);
+          const scale = Math.min((room - 22) / (h - 22), (maxW - 22) / (w - 22), 1);
           pop.style.setProperty('--h', Math.max(80, Math.floor(220 * scale - 4)) + 'px');
           h = pop.offsetHeight; w = pop.offsetWidth;
         }
@@ -130,15 +173,18 @@
       }
 
       peeks.forEach(p => {
-        p.addEventListener('mouseenter', () => show(p));
-        p.addEventListener('mouseleave', hide);
-        p.addEventListener('focus', () => show(p));
-        p.addEventListener('blur', hide);
-        p.addEventListener('click', e => { e.stopPropagation(); show(p); });
+        p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !touch()) show(p); });
+        p.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !touch()) hide(); });
+        p.addEventListener('click', e => { e.stopPropagation(); current === p && touch() ? hide() : show(p); });
+        p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(p); } });
+        p.addEventListener('blur', () => { if (!touch()) hide(); });
       });
+      pop.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('button')) hide(); });
+      shade.addEventListener('click', hide);
       document.addEventListener('click', hide);
-      addEventListener('scroll', () => current && place(current), { passive: true });
-      addEventListener('resize', () => current && place(current));
+      addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+      addEventListener('scroll', () => current && !pop.classList.contains('sheet') && place(current), { passive: true });
+      addEventListener('resize', () => current && !pop.classList.contains('sheet') && place(current));
     }
   </script>
 </body>
