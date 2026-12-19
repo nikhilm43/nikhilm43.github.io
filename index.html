@@ -5,31 +5,124 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Nikhil</title>
+  <meta name="description" content="Nikhil — machine learning researcher and engineer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    body {
-      max-width: 42em;
-      margin: 3em auto;
-      padding: 0 1em;
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-      line-height: 1.5;
-      color: #222;
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #737373;
+      --rule: #e8e8e8;
+      --accent: #2b59ff;
     }
-    h1 { font-size: 1.6em; font-weight: 600; }
-    li { margin: 0.35em 0; }
-    a { color: #0645ad; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0c;
+        --ink: #f2f2f2;
+        --muted: #8c8c8c;
+        --rule: #222224;
+        --accent: #7c9bff;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16.5px/1.7 Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    }
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 18vh 24px 96px;
+      animation: rise .7s ease-out both;
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+    @media (prefers-reduced-motion: reduce) { main { animation: none; } }
+
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(48px, 9vw, 68px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    .sub {
+      color: var(--muted);
+      margin: 0 0 48px;
+    }
+    .sub em {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.25em;
+      color: var(--ink);
+    }
+
+    ul { list-style: none; margin: 0; padding: 0; }
+    .bio li {
+      position: relative;
+      padding: 14px 0 14px 28px;
+      border-top: 1px solid var(--rule);
+    }
+    .bio li:last-child { border-bottom: 1px solid var(--rule); }
+    .bio li::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 26px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      background-image: linear-gradient(var(--accent), var(--accent));
+      background-size: 100% 1px;
+      background-position: 0 100%;
+      background-repeat: no-repeat;
+      transition: color .2s, background-size .2s;
+    }
+    a:hover { color: var(--accent); }
+
+    .links {
+      display: flex;
+      gap: 28px;
+      margin-top: 40px;
+      font-size: 15px;
+    }
+    .links a { background-size: 0 1px; color: var(--muted); }
+    .links a:hover { background-size: 100% 1px; color: var(--ink); }
+    .links a::after { content: " ↗"; font-size: .85em; }
+
+    footer {
+      margin-top: 96px;
+      color: var(--muted);
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
-  <h1>Nikhil</h1>
+  <main>
+    <h1>Nikhil</h1>
+    <p class="sub">Machine learning, <em>mostly</em> large language models.</p>
 
-  <ul>
-    <li>Previously at <a href="https://www.anthropic.com">Anthropic</a>, working on large language models across pretraining, reinforcement learning, and inference.</li>
-    <li>Interested in hard, high-leverage technical problems and the people who move fast on them.</li>
-    <li>Outside of work: climbing, road cycling, surfing, snowboarding, and photography.</li>
-  </ul>
+    <ul class="bio">
+      <li>Previously at <a href="https://www.anthropic.com">Anthropic</a>, working on large language models across pretraining, reinforcement learning, and inference.</li>
+      <li>Interested in hard, high-leverage technical problems and the people who move fast on them.</li>
+      <li>Outside of work: climbing, road cycling, surfing, snowboarding, and photography.</li>
+    </ul>
 
-  <ul>
-    <li><a href="https://github.com/nikhilm43">GitHub</a></li>
-  </ul>
+    <ul class="links">
+      <li><a href="https://github.com/nikhilm43">GitHub</a></li>
+    </ul>
+
+    <footer>© 2026</footer>
+  </main>
 </body>
 </html>
