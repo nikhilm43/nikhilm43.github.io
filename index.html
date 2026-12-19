@@ -39,27 +39,30 @@
     #pop {
       position: fixed;
       z-index: 10;
-      display: grid;
-      grid-template-columns: repeat(var(--cols, 1), min(var(--tile), var(--fit, 9999px)));
-      gap: 6px;
-      --tile: 130px;
+      display: flex;
+      gap: 8px;
+      --h: 220px;
       pointer-events: none;
       opacity: 0;
       transform: translateY(4px);
       transition: opacity .15s, transform .15s;
     }
     #pop.show { opacity: 1; transform: none; }
+    #pop figure { margin: 0; }
     #pop img {
-      width: min(var(--tile), var(--fit, 9999px));
-      height: min(var(--tile), var(--fit, 9999px));
-      object-fit: cover;
+      display: block;
+      height: var(--h);
+      width: auto;
       border-radius: 4px;
       box-shadow: 0 6px 24px rgba(0,0,0,.25);
     }
-    #pop.many { --tile: 108px; }
-    #pop.one { --tile: 170px; }
-    #pop.one img { height: min(calc(var(--tile) * 4 / 3), var(--fit, 9999px)); }
-    @media (max-width: 600px) { #pop { --tile: calc((100vw - 40px) / var(--cols, 1)); } #pop.one { --tile: 45vw; } }
+    #pop figcaption {
+      margin-top: 6px;
+      font-size: 14px;
+      font-style: italic;
+      color: color-mix(in srgb, var(--fg) 75%, transparent);
+      text-align: center;
+    }
     @media (prefers-reduced-motion: reduce) { #pop { transition: none; } }
   </style>
 </head>
@@ -67,9 +70,9 @@
   <h1>Nikhil Mehta</h1>
 
   <ul>
-    <li>i'm originally from the suburbs just outside of <span class="peek" tabindex="0" data-photos="photos/seattle.jpg photos/seattle-2.jpg photos/seattle-3.jpg">seattle, washington</span>!</li>
+    <li>i'm originally from the suburbs just outside of <span class="peek" tabindex="0" data-photos="photos/seattle.jpg" data-captions="the space needle">seattle, washington</span>!</li>
     <li>i previously worked at <a href="https://www.anthropic.com">anthropic</a> for just over two years, where i helped train and serve claude.</li>
-    <li>outside of work i love <span class="peek" tabindex="0" data-photos="photos/league.jpg">league</span>, <span class="peek" tabindex="0" data-photos="photos/travel-4.jpg photos/travel-5.jpg photos/travel-6.jpg photos/travel-1.jpg photos/travel-7.jpg photos/travel-9.jpg photos/travel-10.jpg photos/travel-12.jpg">traveling</span>, <span class="peek" tabindex="0" data-photos="photos/running.jpg photos/running-2.jpg">running</span>, and <span class="peek" tabindex="0" data-photos="photos/nature-1.jpg photos/nature-2.jpg photos/nature-3.jpg photos/nature-4.jpg photos/nature-16.jpg photos/nature-10.jpg photos/nature-12.jpg photos/nature-13.jpg photos/nature-14.jpg photos/nature-17.jpg photos/nature-18.jpg photos/nature-19.jpg photos/nature-20.jpg photos/nature-21.jpg">nature</span>.</li>
+    <li>outside of work i love <span class="peek" tabindex="0" data-photos="photos/league.jpg" data-captions="worlds 2026!">league</span>, <span class="peek" tabindex="0" data-photos="photos/travel-12.jpg photos/travel-9.jpg" data-captions="somewhere above the clouds|salmon, so much salmon">traveling</span>, <span class="peek" tabindex="0" data-photos="photos/running.jpg" data-captions="golden hour after a run">running</span>, and <span class="peek" tabindex="0" data-photos="photos/nature-21.jpg" data-captions="sunrise atop mt fuji">nature</span>.</li>
     <li>pls <a href="mailto:n.43.mehta@gmail.com">email me</a> if you think i'm interesting!</li>
   </ul>
 
@@ -80,27 +83,20 @@
       const pop = document.getElementById('pop');
       const peeks = document.querySelectorAll('.peek');
       let current = null;
+      const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-      // preload
       peeks.forEach(p => p.dataset.photos.split(' ').forEach(src => { new Image().src = src; }));
 
-      function colsFor(n) {
-        if (n <= 4) return n;
-        if (n <= 6) return 3;
-        let best = 5, gap = 99;
-        for (let c = 7; c >= 4; c--) { const g = (c - n % c) % c; if (g < gap) { gap = g; best = c; } }
-        return best;
-      }
       function show(el) {
         current = el;
         peeks.forEach(p => p.classList.toggle('on', p === el));
         const srcs = el.dataset.photos.split(' ');
-        pop.style.setProperty('--cols', colsFor(srcs.length));
-        pop.classList.toggle('many', srcs.length > 6);
-        pop.classList.toggle('one', srcs.length === 1);
-        pop.innerHTML = srcs.map(src => `<img src="${src}" alt="">`).join('');
+        const caps = (el.dataset.captions || '').split('|');
+        pop.innerHTML = srcs.map((src, i) =>
+          `<figure><img src="${src}" alt=""><figcaption>${esc(caps[i] || '')}</figcaption></figure>`).join('');
         place(el);
         pop.classList.add('show');
+        pop.querySelectorAll('img').forEach(img => img.complete || img.addEventListener('load', () => current === el && place(el)));
       }
       function hide() {
         current = null;
@@ -108,20 +104,16 @@
         pop.classList.remove('show');
       }
       function place(el) {
-        pop.style.removeProperty('--fit');
+        pop.style.removeProperty('--h');
         const r = el.getBoundingClientRect();
         const below = innerHeight - r.bottom - 18, above = r.top - 18;
         let h = pop.offsetHeight, w = pop.offsetWidth;
-        if ((h > below && h > above) || w > innerWidth - 16) {
-          const cols = +getComputedStyle(pop).getPropertyValue('--cols') || 1;
-          const rows = Math.ceil(pop.children.length / cols);
-          const room = Math.max(below, above);
-          const byH = Math.floor((room - 6 * (rows - 1)) / rows);
-          const byW = Math.floor((innerWidth - 16 - 6 * (cols - 1)) / cols);
-          pop.style.setProperty('--fit', Math.max(40, Math.min(byH, byW)) + 'px');
-          h = pop.offsetHeight;
+        const maxW = innerWidth - 16, room = Math.max(below, above);
+        if ((h > below && h > above) || w > maxW) {
+          const scale = Math.min(room / h, maxW / w, 1);
+          pop.style.setProperty('--h', Math.max(80, Math.floor(220 * scale - 4)) + 'px');
+          h = pop.offsetHeight; w = pop.offsetWidth;
         }
-        w = pop.offsetWidth;
         let left = r.left + r.width / 2 - w / 2;
         left = Math.max(8, Math.min(left, innerWidth - w - 8));
         const top = h <= below ? r.bottom + 10 : r.top - h - 10;
