@@ -57,14 +57,14 @@
       z-index: 10;
       display: flex;
       gap: 8px;
-      --h: 220px;
+      --h: 180px;
       pointer-events: none;
       opacity: 0;
       transform: translateY(4px);
       transition: opacity .15s, transform .15s;
     }
     #pop.show { opacity: 1; transform: none; }
-    #pop:not(.sheet) { background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+    #pop:not(.sheet) { width: max-content; background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); box-shadow: 0 10px 30px rgba(0,0,0,.28); }
     #pop:not(.sheet) img { box-shadow: none; }
     #pop figure { margin: 0; width: min-content; }
     #pop img {
@@ -171,15 +171,20 @@
       }
       function place(el) {
         pop.style.removeProperty('--h');
+        pop.style.left = '0px'; pop.style.top = '0px';
         const r = el.getBoundingClientRect();
         const below = innerHeight - r.bottom - 18, above = r.top - 18;
-        let h = pop.offsetHeight, w = pop.offsetWidth;
         const maxW = innerWidth - 16, room = Math.max(below, above);
-        if ((h > below && h > above) || w > maxW) {
-          const scale = Math.min((room - 22) / (h - 22), (maxW - 22) / (w - 22), 1);
-          pop.style.setProperty('--h', Math.max(80, Math.floor(220 * scale - 4)) + 'px');
-          h = pop.offsetHeight; w = pop.offsetWidth;
+        let hpx = 180;
+        for (let i = 0; i < 4; i++) {
+          const h = pop.offsetHeight, w = pop.offsetWidth;
+          const fitsH = h <= below || h <= above;
+          if (fitsH && w <= maxW) break;
+          const scale = Math.min(fitsH ? 1 : (room - 22) / (h - 22), w <= maxW ? 1 : (maxW - 22) / (w - 22));
+          hpx = Math.max(70, Math.floor(hpx * scale) - 2);
+          pop.style.setProperty('--h', hpx + 'px');
         }
+        const h = pop.offsetHeight, w = pop.offsetWidth;
         let left = r.left + r.width / 2 - w / 2;
         left = Math.max(8, Math.min(left, innerWidth - w - 8));
         const top = h <= below ? r.bottom + 10 : r.top - h - 10;
