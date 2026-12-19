@@ -5,11 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Nikhil Mehta</title>
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <style>
-    :root { --bg: #fbf8f2; --fg: #2c2926; --link: #3a5f8a; color-scheme: light dark; }
+    :root { --bg: #fbf8f2; --fg: #2c2926; --link: #3a5f8a; color-scheme: light; }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #1c1a18; --fg: #e4ded4; --link: #8fb4dc; }
+      :root:not([data-theme=light]) { --bg: #1c1a18; --fg: #e4ded4; --link: #8fb4dc; color-scheme: dark; }
     }
+    :root[data-theme=dark] { --bg: #1c1a18; --fg: #e4ded4; --link: #8fb4dc; color-scheme: dark; }
+    .right { display: flex; align-items: center; gap: 14px; }
+    #theme {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+      background: transparent; color: var(--fg); font-size: 16px; line-height: 1;
+      cursor: pointer; display: grid; place-items: center; padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #theme:hover { border-color: var(--fg); }
+    body { transition: background-color .2s, color .2s; }
     body {
       background: var(--bg);
       color: var(--fg);
@@ -99,7 +111,10 @@
 <body>
   <header class="top">
     <h1>Nikhil Mehta</h1>
-    <img class="headshot" src="photos/headshot.jpg" alt="Nikhil Mehta">
+    <div class="right">
+      <button id="theme" type="button" aria-label="Toggle light and dark mode"></button>
+      <img class="headshot" src="photos/headshot.jpg" alt="Nikhil Mehta">
+    </div>
   </header>
 
   <ul>
@@ -185,6 +200,20 @@
       addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
       addEventListener('scroll', () => current && !pop.classList.contains('sheet') && place(current), { passive: true });
       addEventListener('resize', () => current && !pop.classList.contains('sheet') && place(current));
+
+      const btn = document.getElementById('theme');
+      const root = document.documentElement;
+      const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      const icon = () => { btn.textContent = dark() ? '☀' : '☾'; };
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const next = dark() ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (_) {}
+        icon();
+      });
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', icon);
+      icon();
     }
   </script>
 </body>
