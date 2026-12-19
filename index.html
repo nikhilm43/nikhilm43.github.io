@@ -67,9 +67,9 @@
   <h1>Nikhil Mehta</h1>
 
   <ul>
-    <li>i'm originally from the suburbs just outside of <span class="peek" tabindex="0" data-photos="photos/seattle.jpg photos/seattle-2.jpg">seattle, washington</span>!</li>
+    <li>i'm originally from the suburbs just outside of <span class="peek" tabindex="0" data-photos="photos/seattle.jpg photos/seattle-2.jpg photos/seattle-3.jpg">seattle, washington</span>!</li>
     <li>i previously worked at <a href="https://www.anthropic.com">anthropic</a> for just over two years, where i helped train and serve claude.</li>
-    <li>outside of work i love <span class="peek" tabindex="0" data-photos="photos/league.jpg">league</span>, <span class="peek" tabindex="0" data-photos="photos/travel-4.jpg photos/travel-5.jpg photos/travel-6.jpg photos/travel-1.jpg photos/travel-7.jpg photos/travel-8.jpg photos/travel-9.jpg">traveling</span>, <span class="peek" tabindex="0" data-photos="photos/running.jpg photos/running-2.jpg">running</span>, and <span class="peek" tabindex="0" data-photos="photos/nature-1.jpg photos/nature-2.jpg photos/nature-6.jpg photos/nature-5.jpg photos/nature-3.jpg photos/nature-4.jpg photos/nature-16.jpg photos/nature-7.jpg photos/nature-8.jpg photos/nature-9.jpg photos/nature-10.jpg photos/nature-11.jpg photos/nature-12.jpg photos/nature-13.jpg photos/nature-14.jpg photos/nature-15.jpg">nature</span>.</li>
+    <li>outside of work i love <span class="peek" tabindex="0" data-photos="photos/league.jpg">league</span>, <span class="peek" tabindex="0" data-photos="photos/travel-4.jpg photos/travel-5.jpg photos/travel-6.jpg photos/travel-1.jpg photos/travel-7.jpg photos/travel-8.jpg photos/travel-9.jpg photos/travel-10.jpg photos/travel-11.jpg photos/travel-12.jpg">traveling</span>, <span class="peek" tabindex="0" data-photos="photos/running.jpg photos/running-2.jpg">running</span>, and <span class="peek" tabindex="0" data-photos="photos/nature-1.jpg photos/nature-2.jpg photos/nature-6.jpg photos/nature-5.jpg photos/nature-3.jpg photos/nature-4.jpg photos/nature-16.jpg photos/nature-7.jpg photos/nature-8.jpg photos/nature-9.jpg photos/nature-10.jpg photos/nature-11.jpg photos/nature-12.jpg photos/nature-13.jpg photos/nature-14.jpg photos/nature-15.jpg photos/nature-17.jpg photos/nature-18.jpg photos/nature-19.jpg photos/nature-20.jpg photos/nature-21.jpg">nature</span>.</li>
     <li>pls <a href="mailto:n.43.mehta@gmail.com">email me</a> if you think i'm interesting!</li>
   </ul>
 
@@ -84,11 +84,18 @@
       // preload
       peeks.forEach(p => p.dataset.photos.split(' ').forEach(src => { new Image().src = src; }));
 
+      function colsFor(n) {
+        if (n <= 4) return n;
+        if (n <= 6) return 3;
+        let best = 5, gap = 99;
+        for (let c = 7; c >= 4; c--) { const g = (c - n % c) % c; if (g < gap) { gap = g; best = c; } }
+        return best;
+      }
       function show(el) {
         current = el;
         peeks.forEach(p => p.classList.toggle('on', p === el));
         const srcs = el.dataset.photos.split(' ');
-        pop.style.setProperty('--cols', srcs.length <= 4 ? srcs.length : srcs.length <= 6 ? 3 : (srcs.length % 4 === 0 && srcs.length % 5 !== 0 ? 4 : 5));
+        pop.style.setProperty('--cols', colsFor(srcs.length));
         pop.classList.toggle('many', srcs.length > 6);
         pop.classList.toggle('one', srcs.length === 1);
         pop.innerHTML = srcs.map(src => `<img src="${src}" alt="">`).join('');
@@ -104,16 +111,17 @@
         pop.style.removeProperty('--fit');
         const r = el.getBoundingClientRect();
         const below = innerHeight - r.bottom - 18, above = r.top - 18;
-        let h = pop.offsetHeight;
-        if (h > below && h > above) {
+        let h = pop.offsetHeight, w = pop.offsetWidth;
+        if ((h > below && h > above) || w > innerWidth - 16) {
           const cols = +getComputedStyle(pop).getPropertyValue('--cols') || 1;
           const rows = Math.ceil(pop.children.length / cols);
           const room = Math.max(below, above);
-          const tile = Math.max(48, Math.floor((room - 6 * (rows - 1)) / rows));
-          pop.style.setProperty('--fit', tile + 'px');
+          const byH = Math.floor((room - 6 * (rows - 1)) / rows);
+          const byW = Math.floor((innerWidth - 16 - 6 * (cols - 1)) / cols);
+          pop.style.setProperty('--fit', Math.max(40, Math.min(byH, byW)) + 'px');
           h = pop.offsetHeight;
         }
-        const w = pop.offsetWidth;
+        w = pop.offsetWidth;
         let left = r.left + r.width / 2 - w / 2;
         left = Math.max(8, Math.min(left, innerWidth - w - 8));
         const top = h <= below ? r.bottom + 10 : r.top - h - 10;
