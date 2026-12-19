@@ -40,7 +40,7 @@
       position: fixed;
       z-index: 10;
       display: grid;
-      grid-template-columns: repeat(var(--cols, 1), var(--tile));
+      grid-template-columns: repeat(var(--cols, 1), min(var(--tile), var(--fit, 9999px)));
       gap: 6px;
       --tile: 130px;
       pointer-events: none;
@@ -50,15 +50,15 @@
     }
     #pop.show { opacity: 1; transform: none; }
     #pop img {
-      width: var(--tile);
-      height: var(--tile);
+      width: min(var(--tile), var(--fit, 9999px));
+      height: min(var(--tile), var(--fit, 9999px));
       object-fit: cover;
       border-radius: 4px;
       box-shadow: 0 6px 24px rgba(0,0,0,.25);
     }
     #pop.many { --tile: 108px; }
     #pop.one { --tile: 170px; }
-    #pop.one img { height: calc(var(--tile) * 4 / 3); }
+    #pop.one img { height: min(calc(var(--tile) * 4 / 3), var(--fit, 9999px)); }
     @media (max-width: 600px) { #pop { --tile: calc((100vw - 40px) / var(--cols, 1)); } #pop.one { --tile: 45vw; } }
     @media (prefers-reduced-motion: reduce) { #pop { transition: none; } }
   </style>
@@ -101,12 +101,22 @@
         pop.classList.remove('show');
       }
       function place(el) {
+        pop.style.removeProperty('--fit');
         const r = el.getBoundingClientRect();
-        const w = pop.offsetWidth, h = pop.offsetHeight;
+        const below = innerHeight - r.bottom - 18, above = r.top - 18;
+        let h = pop.offsetHeight;
+        if (h > below && h > above) {
+          const cols = +getComputedStyle(pop).getPropertyValue('--cols') || 1;
+          const rows = Math.ceil(pop.children.length / cols);
+          const room = Math.max(below, above);
+          const tile = Math.max(48, Math.floor((room - 6 * (rows - 1)) / rows));
+          pop.style.setProperty('--fit', tile + 'px');
+          h = pop.offsetHeight;
+        }
+        const w = pop.offsetWidth;
         let left = r.left + r.width / 2 - w / 2;
         left = Math.max(8, Math.min(left, innerWidth - w - 8));
-        let top = r.bottom + 10;
-        if (top + h > innerHeight - 8) top = r.top - h - 10;
+        const top = h <= below ? r.bottom + 10 : r.top - h - 10;
         pop.style.left = left + 'px';
         pop.style.top = Math.max(8, top) + 'px';
       }
