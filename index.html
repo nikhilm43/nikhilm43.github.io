@@ -28,6 +28,34 @@
       text-underline-offset: 0.15em;
     }
     a:hover { text-decoration-color: var(--link); }
+
+    .peek {
+      cursor: default;
+      text-decoration: underline dotted;
+      text-decoration-color: color-mix(in srgb, var(--fg) 45%, transparent);
+      text-underline-offset: 0.15em;
+    }
+    .peek:hover, .peek.on { text-decoration-color: var(--fg); }
+    #pop {
+      position: fixed;
+      z-index: 10;
+      display: flex;
+      gap: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity .15s, transform .15s;
+    }
+    #pop.show { opacity: 1; transform: none; }
+    #pop img {
+      width: 150px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 4px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.25);
+    }
+    @media (max-width: 520px) { #pop img { width: 30vw; } }
+    @media (prefers-reduced-motion: reduce) { #pop { transition: none; } }
   </style>
 </head>
 <body>
@@ -36,8 +64,56 @@
   <ul>
     <li>i'm originally from the suburbs just outside of seattle, washington!</li>
     <li>i previously worked at <a href="https://www.anthropic.com">anthropic</a> for just over two years, where i helped train and serve <a href="https://claude.ai">claude</a>.</li>
-    <li>outside of work i love league, traveling, and running.</li>
+    <li>outside of work i love <span class="peek" tabindex="0" data-photos="photos/league.jpg">league</span>, <span class="peek" tabindex="0" data-photos="photos/travel-1.jpg photos/travel-2.jpg photos/travel-3.jpg">traveling</span>, and <span class="peek" tabindex="0" data-photos="photos/running.jpg">running</span>.</li>
     <li>pls <a href="mailto:n.43.mehta@gmail.com">email me</a> if you think i'm interesting!</li>
   </ul>
+
+  <div id="pop" aria-hidden="true"></div>
+
+  <script>
+    {
+      const pop = document.getElementById('pop');
+      const peeks = document.querySelectorAll('.peek');
+      let current = null;
+
+      // preload
+      peeks.forEach(p => p.dataset.photos.split(' ').forEach(src => { new Image().src = src; }));
+
+      function show(el) {
+        current = el;
+        peeks.forEach(p => p.classList.toggle('on', p === el));
+        pop.innerHTML = el.dataset.photos.split(' ').map(src => `<img src="${src}" alt="">`).join('');
+        place(el);
+        pop.classList.add('show');
+      }
+      function hide() {
+        current = null;
+        peeks.forEach(p => p.classList.remove('on'));
+        pop.classList.remove('show');
+      }
+      function place(el) {
+        const r = el.getBoundingClientRect();
+        const w = pop.offsetWidth, h = pop.offsetHeight;
+        let left = r.left + r.width / 2 - w / 2;
+        left = Math.max(8, Math.min(left, innerWidth - w - 8));
+        let top = r.bottom + 10;
+        if (top + h > innerHeight - 8) top = r.top - h - 10;
+        pop.style.left = left + 'px';
+        pop.style.top = Math.max(8, top) + 'px';
+      }
+
+      peeks.forEach(p => {
+        p.addEventListener('mouseenter', () => show(p));
+        p.addEventListener('mouseleave', hide);
+        p.addEventListener('focus', () => show(p));
+        p.addEventListener('blur', hide);
+        p.addEventListener('click', e => { e.stopPropagation(); show(p); });
+      });
+      document.addEventListener('click', hide);
+      addEventListener('scroll', () => current && place(current), { passive: true });
+      addEventListener('resize', () => current && place(current));
+      pop.addEventListener('load', () => current && place(current), true);
+    }
+  </script>
 </body>
 </html>
