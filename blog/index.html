@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>blog · Nikhil Mehta</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🫐</text></svg>">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <style>
+    :root { --bg: #1c1a18; --fg: #e4ded4; --link: #8fb4dc; color-scheme: dark; }
+    :root[data-theme=light] { --bg: #fbf8f2; --fg: #2c2926; --link: #3a5f8a; color-scheme: light; }
+    .right { display: flex; align-items: center; gap: 14px; }
+    #theme {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+      background: transparent; color: var(--fg); font-size: 16px; line-height: 1;
+      cursor: pointer; display: grid; place-items: center; padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #theme:hover { border-color: var(--fg); }
+    body { transition: background-color .2s, color .2s; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Iowan Old Style", "Iowan Old Style BT", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.5;
+      padding: 0 16px;
+      margin: 60px auto;
+      max-width: 620px;
+    }
+    h1 { font-weight: normal; font-size: 1.9em; margin: 0; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 0 0 1em; }
+    .headshot { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; }
+    li { margin-bottom: 0.3em; }
+    .emoji { height: 1.3em; width: auto; vertical-align: -0.3em; border-radius: 3px; }
+    a {
+      color: var(--link);
+      text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+      text-underline-offset: 0.15em;
+    }
+    a:hover { text-decoration-color: var(--link); }
+
+    .peek {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      text-decoration: underline dotted;
+      text-decoration-color: color-mix(in srgb, var(--fg) 45%, transparent);
+      text-underline-offset: 0.15em;
+    }
+    .peek:hover, .peek.on { text-decoration-color: var(--fg); }
+
+    .nav { font-size: 15px; margin: -0.4em 0 1.4em; opacity: .85; }
+    .nav a, .nav span { margin-right: 14px; }
+    .nav .here { text-decoration: none; color: var(--fg); }
+    .meta { font-size: 15px; opacity: .7; margin: -0.6em 0 1.6em; }
+    h1 a { color: inherit; text-decoration: none; }
+    h2 { font-weight: normal; font-size: 1.35em; margin: 1.6em 0 .2em; }
+    .post img { width: 100%; height: auto; border-radius: 6px; margin: .6em 0 .2em; display: block; }
+    .post figure { margin: 1em 0 1.4em; }
+    .post figcaption { font-size: 15px; font-style: italic; opacity: .8; }
+    .post .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .posts { list-style: none; padding: 0; }
+    .posts li { display: flex; justify-content: space-between; gap: 12px; }
+    .posts .d { opacity: .6; font-size: 15px; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <h1><a href="../">Nikhil Mehta</a></h1>
+    <div class="right">
+      <button id="theme" type="button" aria-label="Toggle light and dark mode"></button>
+      <img class="headshot" src="../photos/headshot.jpg" alt="Nikhil Mehta">
+    </div>
+  </header>
+  <nav class="nav"><a href="../">about</a><span class="here">blog</span></nav>
+  <p class="meta" style="margin-top:0">nothing here yet.</p>
+  <script>
+    (function(){const btn=document.getElementById('theme');const root=document.documentElement;
+    const dark=()=>root.dataset.theme!=='light';const icon=()=>{btn.textContent=dark()?'☀':'☾'};
+    btn.addEventListener('click',()=>{const n=dark()?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(_){}icon()});icon();})();
+  </script>
+</body>
+</html>
