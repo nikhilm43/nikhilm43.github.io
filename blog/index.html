@@ -63,6 +63,15 @@
     .posts { list-style: none; padding: 0; }
     .posts li { display: flex; justify-content: space-between; gap: 12px; }
     .posts .d { opacity: .6; font-size: 15px; white-space: nowrap; }
+    .pagetitle { font-size: 1.35em; margin: 0.4em 0 1.1em; }
+    .entries { display: flex; flex-direction: column; gap: 1.3em; }
+    .entry { display: block; color: var(--fg); text-decoration: none; }
+    .entry .row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+    .entry .t { font-weight: 600; }
+    .entry:hover .t { text-decoration: underline; text-underline-offset: 0.15em; }
+    .entry .d { opacity: .6; }
+    .entry .desc { opacity: .9; margin-top: 2px; }
+    .badge { font-size: 13px; border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); border-radius: 5px; padding: 1px 7px; opacity: .8; align-self: center; }
   </style>
 </head>
 <body>
@@ -74,7 +83,21 @@
     </div>
   </header>
   <nav class="nav"><a href="../">about</a><span class="here">blog</span></nav>
-  <p class="meta" style="margin-top:0">nothing here yet.</p>
+  <h2 class="pagetitle">blog</h2>
+  <div class="entries">
+    <a class="entry" href="sample-post.html">
+      <div class="row"><span class="t">sample post (layout test)</span><span class="d">December 2026</span></div>
+      <div class="desc">placeholder so you can see how a post looks.</div>
+    </a>
+    <a class="entry" href="sample-post.html">
+      <div class="row"><span class="t">another sample title</span><span class="d">November 2026</span><span class="badge">draft</span></div>
+      <div class="desc">one-line description of what the post is about.</div>
+    </a>
+    <a class="entry" href="sample-post.html">
+      <div class="row"><span class="t">a third sample</span><span class="d">October 2026</span></div>
+      <div class="desc">shows how the list looks with a few entries.</div>
+    </a>
+  </div>
   <script>
     (function(){const btn=document.getElementById('theme');const root=document.documentElement;
     const dark=()=>root.dataset.theme!=='light';const icon=()=>{btn.textContent=dark()?'☀':'☾'};
