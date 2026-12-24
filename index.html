@@ -56,6 +56,9 @@
     }
     a:hover { text-decoration-color: var(--link); }
 
+    .nav { font-size: 15px; margin: -0.4em 0 1.4em; opacity: .85; }
+    .nav a, .nav span { margin-right: 14px; }
+    .nav .here { color: var(--fg); }
     .peek {
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
@@ -128,6 +131,7 @@
       <img class="headshot" src="photos/headshot.jpg" alt="Nikhil Mehta">
     </div>
   </header>
+  <nav class="nav"><span class="here">about</span><a href="photos/">photos</a></nav>
 
   <ul>
     <li>i'm originally from the suburbs just outside of <span class="peek" tabindex="0" data-photos="photos/seattle.jpg" data-captions="my personal best space needle shot, taken summer 2023">seattle, washington</span>!</li>
@@ -138,6 +142,7 @@
     <li>currently in my wellness era and spending time w my friends while i figure out what's next!</li>
     <li>say hi: <a href="mailto:n.43.mehta@gmail.com">n.43.mehta@gmail.com</a></li>
   </ul>
+
 
   <div id="shade"></div>
   <div id="pop" aria-hidden="true"></div>
@@ -232,6 +237,7 @@
       });
       icon();
     }
+
   </script>
   <script data-goatcounter="https://nikhilm43.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
