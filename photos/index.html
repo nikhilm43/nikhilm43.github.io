@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>photos · Nikhil Mehta</title>
+  <meta name="description" content="photos by nikhil mehta">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/photos/favicon-192.png">
+  <link rel="apple-touch-icon" href="/photos/favicon-192.png">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <style>
+    :root { --bg: #1c1a18; --fg: #e4ded4; --link: #8fb4dc; color-scheme: dark; }
+    :root[data-theme=light] { --bg: #fbf8f2; --fg: #2c2926; --link: #3a5f8a; color-scheme: light; }
+    .right { display: flex; align-items: center; gap: 14px; }
+    #theme {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+      background: transparent; color: var(--fg); font-size: 16px; line-height: 1;
+      cursor: pointer; display: grid; place-items: center; padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #theme:hover { border-color: var(--fg); }
+    body { transition: background-color .2s, color .2s; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Iowan Old Style", "Iowan Old Style BT", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.5;
+      padding: 0 16px;
+      margin: 60px auto;
+      max-width: 620px;
+    }
+    h1 { font-weight: normal; font-size: 1.9em; margin: 0; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 0 0 1em; }
+    .headshot { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; }
+    li { margin-bottom: 0.3em; }
+    .emoji { height: 1.3em; width: auto; vertical-align: -0.3em; border-radius: 3px; }
+    a {
+      color: var(--link);
+      text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+      text-underline-offset: 0.15em;
+    }
+    a:hover { text-decoration-color: var(--link); }
+
+    .nav { font-size: 15px; margin: -0.4em 0 1.4em; opacity: .85; }
+    .nav a, .nav span { margin-right: 14px; }
+    .nav .here { color: var(--fg); }
+    .peek {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      text-decoration: underline dotted;
+      text-decoration-color: color-mix(in srgb, var(--fg) 45%, transparent);
+      text-underline-offset: 0.15em;
+    }
+    .peek:hover, .peek.on { text-decoration-color: var(--fg); }
+    h1 a { color: inherit; text-decoration: none; }
+    h2.gh { font-weight: normal; font-size: 1.2em; margin: 2em 0 .7em; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .tile { padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 1; overflow: hidden; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
+    .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s, opacity .25s; }
+    .tile:hover img { transform: scale(1.04); }
+    #lb { position: fixed; inset: 0; background: rgba(0,0,0,.82); display: none; align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; padding: 16px; }
+    #lb.on { display: flex; }
+    #lb figure { margin: 0; max-width: 92vw; text-align: center; }
+    #lb img { max-width: 92vw; max-height: 80vh; border-radius: 8px; display: block; margin: 0 auto; }
+    #lb figcaption { color: #e4ded4; font-style: italic; font-size: 16px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <h1><a href="../">Nikhil Mehta</a></h1>
+    <div class="right">
+      <button id="theme" type="button" aria-label="Toggle light and dark mode"></button>
+      <img class="headshot" src="headshot.jpg" alt="Nikhil Mehta">
+    </div>
+  </header>
+  <nav class="nav"><a href="../">about</a><span class="here">photos</span></nav>
+
+  <div class="gallery">
+    <button class="tile" type="button" data-src="nature-21.jpg" data-cap="cloud layer from atop mt fuji"><img src="nature-21.jpg" alt="cloud layer from atop mt fuji" loading="lazy"></button>
+    <button class="tile" type="button" data-src="tdp-2.jpg" data-cap="mountains from torres del paine (i took this under ~50mph winds 😭)"><img src="tdp-2.jpg" alt="mountains from torres del paine (i took this under ~50mph winds 😭)" loading="lazy"></button>
+    <button class="tile" type="button" data-src="running.jpg" data-cap="happy moments in golden hour before my best run (5mi at 7:15 😎)"><img src="running.jpg" alt="happy moments in golden hour before my best run (5mi at 7:15 😎)" loading="lazy"></button>
+    <button class="tile" type="button" data-src="travel-4.jpg" data-cap="otw to neurips 2026 in sydney!"><img src="travel-4.jpg" alt="otw to neurips 2026 in sydney!" loading="lazy"></button>
+    <button class="tile" type="button" data-src="tdp-4.jpg" data-cap="there are two rainbows if you look closely enough"><img src="tdp-4.jpg" alt="there are two rainbows if you look closely enough" loading="lazy"></button>
+    <button class="tile" type="button" data-src="hawk-hill.jpg" data-cap="hawk hill (my fav place to bike)"><img src="hawk-hill.jpg" alt="hawk hill (my fav place to bike)" loading="lazy"></button>
+    <button class="tile" type="button" data-src="nature-4.jpg" data-cap="baby goat in nz"><img src="nature-4.jpg" alt="baby goat in nz" loading="lazy"></button>
+    <button class="tile" type="button" data-src="joshua-tree.jpg" data-cap="joshua tree!"><img src="joshua-tree.jpg" alt="joshua tree!" loading="lazy"></button>
+    <button class="tile" type="button" data-src="seattle.jpg" data-cap="my personal best space needle shot, taken summer 2023"><img src="seattle.jpg" alt="my personal best space needle shot, taken summer 2023" loading="lazy"></button>
+    <button class="tile" type="button" data-src="league.jpg" data-cap="worlds 2026!"><img src="league.jpg" alt="worlds 2026!" loading="lazy"></button>
+    <button class="tile" type="button" data-src="nature-12.jpg" data-cap="mountains in torres del paine, patagonia"><img src="nature-12.jpg" alt="mountains in torres del paine, patagonia" loading="lazy"></button>
+    <button class="tile" type="button" data-src="tdp-3.jpg" data-cap="the days were 18 hours long in december"><img src="tdp-3.jpg" alt="the days were 18 hours long in december" loading="lazy"></button>
+    <button class="tile" type="button" data-src="nature-10.jpg" data-cap="from the palisades"><img src="nature-10.jpg" alt="from the palisades" loading="lazy"></button>
+    <button class="tile" type="button" data-src="travel-9.jpg" data-cap="my diet as a healthmaxxer while travelling"><img src="travel-9.jpg" alt="my diet as a healthmaxxer while travelling" loading="lazy"></button>
+    <button class="tile" type="button" data-src="running-3.jpg" data-cap="sometimes running kills me tho LMAO"><img src="running-3.jpg" alt="sometimes running kills me tho LMAO" loading="lazy"></button>
+  </div>
+  <div id="lb" aria-hidden="true"><figure><img alt=""><figcaption></figcaption></figure></div>
+
+  <script>
+    {
+      const btn=document.getElementById('theme');const root=document.documentElement;
+      const dark=()=>root.dataset.theme!=='light';const icon=()=>{btn.textContent=dark()?'☀':'☾'};
+      btn.addEventListener('click',()=>{const n=dark()?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(_){}icon()});icon();
+    }
+    {
+      const lb = document.getElementById('lb');
+      const li = lb.querySelector('img'), lc = lb.querySelector('figcaption');
+      const tiles = [...document.querySelectorAll('.tile')];
+      let idx = -1;
+      const open = i => { idx = i; const t = tiles[i]; li.src = t.dataset.src; li.alt = t.dataset.cap; lc.textContent = t.dataset.cap; lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); };
+      const close = () => { lb.classList.remove('on'); lb.setAttribute('aria-hidden','true'); idx = -1; };
+      tiles.forEach((t, i) => t.addEventListener('click', e => { e.stopPropagation(); open(i); }));
+      lb.addEventListener('click', close);
+      addEventListener('keydown', e => {
+        if (idx < 0) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowRight') open((idx + 1) % tiles.length);
+        if (e.key === 'ArrowLeft') open((idx - 1 + tiles.length) % tiles.length);
+      });
+    }
+  </script>
+  <script data-goatcounter="https://nikhilm43.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
